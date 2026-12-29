@@ -19,8 +19,6 @@ Both licences cover the code, not the name **"MV Design Studio"** or its logo. C
 
 MV Design Studio is built with open-source libraries under their own licences (MIT, ISC, Apache-2.0 — for example React, ExcelJS, pdf-lib, docx, JSZip, Lucide icons, Vite, TypeScript). Their licence texts are included with them in `node_modules`.
 
-The built-in DWG / DXF reader (compiled to WebAssembly in `electron/cad`; its wrapper source is in `engines/cad-reader` of https://github.com/Pdhruv15/LV-Design-Studio) uses **acadrust** (https://github.com/hakanaktt/acadrust), Mozilla Public License 2.0, unmodified, with its own MIT / Apache-2.0 Rust dependencies (serde, serde_json, wasm-bindgen and others). MPL-2.0 applies file by file: the acadrust source files stay under MPL-2.0 and their source is available from its repository and crates.io; the rest of MV Design Studio keeps its own licence. Any change made to an acadrust file would be published under MPL-2.0.
-
 ## Standards
 
 IEC, BS EN and other standard numbers, clause numbers and table numbers are used only to identify the method a calculation follows. MV Design Studio does not include text, figures or tables copied from IEC publications. It is not affiliated with or endorsed by the IEC or any other standards body. The app has its own drawings of the IEC 60617 symbols. The ambient temperature correction factors are calculated from the conductor temperature rise, not taken from a table. The other built-in derating and grouping factors are a few rounded design values. The table number next to each one lets you check it against the standard. Use the current edition of each standard, from the IEC or your national standards body, and the cable manufacturer's data for a real project.
