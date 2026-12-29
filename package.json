@@ -1,0 +1,41 @@
+{
+  "name": "mv-design-studio",
+  "productName": "MV Design Studio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "(MIT OR Apache-2.0)",
+  "description": "Open-source offline medium-voltage electrical design and calculation app",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pdhruv15/MV-Design-Studio.git"
+  },
+  "author": "Palanisami",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "jszip": "^3.10.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.13.0",
+    "jsdom": "30.1.1",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.71.1",
+    "vite": "^8.3.1",
+    "vitest": "^5.0.2"
+  }
+}
