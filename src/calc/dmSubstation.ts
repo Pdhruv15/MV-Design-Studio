@@ -1,0 +1,195 @@
+import type { DmSubstationRoom, Project } from '../types';
+
+/** Dubai Municipality form DM-D-013: minimum area required for the
+ * electrical substation (transformer room) and the LV room, by substation
+ * type and number of transformers. Values (m) from the DM workbook
+ * "Minimum Area Required for Transformer and LV Room"; the notes are in our
+ * own words. */
+
+export type DmSubstationType = 'conventional' | 'detached-ground' | 'detached-basement' | 'pocket' | 'conventional-open';
+
+export const DM_TYPES: { value: DmSubstationType; label: string; arabic: string; maxTransformers: number }[] = [
+  { value: 'conventional', label: 'Conventional substation', arabic: 'المحطة الكهربائية الاعتيادية', maxTransformers: 15 },
+  { value: 'detached-ground', label: 'Detached substation — ground floor', arabic: 'المحطة الفرعية المنفصلة - الأرضي', maxTransformers: 15 },
+  { value: 'detached-basement', label: 'Detached substation — basement', arabic: 'المحطة الفرعية المنفصلة - السرداب', maxTransformers: 15 },
+  { value: 'pocket', label: 'Detached substation — POCKET type', arabic: 'المحطة الفرعية المنفصلة من نوع POCKET', maxTransformers: 2 },
+  { value: 'conventional-open', label: 'Conventional substation (open roof)', arabic: 'المحطة الكهربائية الاعتيادية (مفتوحة السقف)', maxTransformers: 1 }
+];
+export const dmType = (t: DmSubstationType) => DM_TYPES.find((x) => x.value === t)!;
+
+type LW = [number, number]; // length × width (m)
+
+// Conventional substation: substation (RMU + transformers) and LV room, for 1–15 transformers.
+const CONVENTIONAL: { sub: LW; lv: LW }[] = [
+  { sub: [7, 4.57], lv: [7, 3.25] }, { sub: [8.85, 6.1], lv: [8.85, 4.6] }, { sub: [12.78, 6.1], lv: [12.78, 4.6] },
+  { sub: [18.5, 6.1], lv: [18.5, 4.6] }, { sub: [22.6, 6.1], lv: [22.6, 4.6] }, { sub: [26.7, 6.1], lv: [26.7, 4.6] },
+  { sub: [30.8, 6.1], lv: [30.8, 4.6] }, { sub: [34.9, 6.1], lv: [34.9, 4.6] }, { sub: [39, 6.1], lv: [39, 4.6] },
+  { sub: [43.1, 6.1], lv: [43.1, 4.6] }, { sub: [47.2, 6.1], lv: [47.2, 4.6] }, { sub: [51.3, 6.1], lv: [51.3, 4.6] },
+  { sub: [55.4, 6.1], lv: [55.4, 4.6] }, { sub: [59.5, 6.1], lv: [59.5, 4.6] }, { sub: [63.6, 6.1], lv: [63.6, 4.6] }
+];
+
+// Detached substation (ground floor / basement): transformer room, RMU room and LV room, for 1–15 transformers.
+const DETACHED: { tx: LW; rmu: LW; lv: LW }[] = [
+  { tx: [4.57, 4.6], rmu: [3.05, 3.05], lv: [5.1, 4.6] }, { tx: [6.9, 6.1], rmu: [3.05, 3.05], lv: [6.9, 4.6] },
+  { tx: [10.32, 6.1], rmu: [5.3, 3.05], lv: [10.32, 4.6] }, { tx: [13.77, 6.1], rmu: [8.6, 3.05], lv: [13.77, 4.6] },
+  { tx: [17.2, 6.1], rmu: [11, 3.05], lv: [17.2, 4.6] }, { tx: [20.7, 6.1], rmu: [11, 3.05], lv: [20.7, 4.6] },
+  { tx: [24.1, 6.1], rmu: [13.3, 3.05], lv: [24.1, 4.6] }, { tx: [27.55, 6.1], rmu: [13.3, 3.05], lv: [27.55, 4.6] },
+  { tx: [30.98, 6.1], rmu: [15.76, 3.05], lv: [30.98, 4.6] }, { tx: [34.4, 6.1], rmu: [15.76, 3.05], lv: [34.4, 4.6] },
+  { tx: [37.87, 6.1], rmu: [18.1, 3.05], lv: [37.87, 4.6] }, { tx: [41.31, 6.1], rmu: [18.1, 3.05], lv: [41.31, 4.6] },
+  { tx: [44.75, 6.1], rmu: [20.4, 3.05], lv: [44.75, 4.6] }, { tx: [48.2, 6.1], rmu: [20.4, 3.05], lv: [48.2, 4.6] },
+  { tx: [51.64, 6.1], rmu: [22.7, 3.05], lv: [51.64, 4.6] }
+];
+
+// POCKET type: transformer room, 1–2 transformers. Open roof: substation, 1 transformer.
+const POCKET: LW[] = [[3.7, 4.57], [6.1, 6.1]];
+const OPEN_ROOF: LW[] = [[6.1, 6.1]];
+
+/** What to check for each type, in our own words; the authority's form has the official wording. */
+export const DM_NOTES = {
+  checkedSubLv: 'These sizes cover floor area only, for the substation and the LV room. Doors, ventilation, floor levels, cable trenches and the other DEWA requirements are to be checked separately.',
+  sikka: 'Access from a sikka (lane): keep the lane at least 6.1 m wide. 3.05 m is enough when the substation is within 12 m of the main road.',
+  columns: 'Columns inside the substation room, or a room that is not rectangular: agree the area with DEWA.',
+  basement: 'Substation in a basement: agree its position, its area and the vehicle ramp with DEWA before the foundations are cast.',
+  checkedSubLvRmu: 'These sizes cover floor area only, for the substation, the RMU room and the LV room. Doors, ventilation, floor levels, cable trenches and the other DEWA requirements are to be checked separately.',
+  openToSky: 'Keep the space above the substation open to the sky.',
+  lvAdjacent: 'Place the LV distribution board next to the transformer room.',
+  drainageBelow: 'Do not place foul or rainwater drainage points over the transformer or electrical rooms, and leave no closed room underneath them.',
+  drainage: 'Do not place foul or rainwater drainage points over the transformer or electrical rooms.'
+};
+
+/** Which notes the form lists for each type (in the form's order). */
+const NOTES_BY_TYPE: Record<DmSubstationType, (keyof typeof DM_NOTES)[]> = {
+  conventional: ['checkedSubLv', 'sikka', 'columns', 'drainageBelow'],
+  'detached-ground': ['checkedSubLvRmu', 'columns', 'drainageBelow'],
+  'detached-basement': ['basement', 'drainage'],
+  pocket: ['openToSky'],
+  'conventional-open': ['lvAdjacent']
+};
+
+export const DM_TITLE = 'Minimum Room Sizes: Substation and LV Room';
+
+export interface DmRoom {
+  key: 'substation' | 'transformer' | 'rmu' | 'lv';
+  label: string;
+  lengthM: number;
+  widthM: number;
+  heightM?: number;
+  areaM2: number;
+  /** What the width means on the form. */
+  widthNote: string;
+}
+
+export interface DmResult {
+  type: DmSubstationType;
+  transformers: number;
+  rooms: DmRoom[];
+  totalAreaM2: number;
+  notes: string[];
+  error?: string;
+}
+
+const room = (key: DmRoom['key'], label: string, [l, w]: LW, widthNote: string, heightM?: number): DmRoom => ({
+  key, label, lengthM: l, widthM: w, heightM, areaM2: Math.round(l * w * 100) / 100, widthNote
+});
+
+const FRONT = 'minimum width of the front entrance facing the street / sikka';
+
+/** Minimum room sizes for a substation type and number of transformers. */
+export function dmSubstationAreas(type: DmSubstationType, transformers: number): DmResult {
+  const n = Math.round(transformers);
+  const t = dmType(type);
+  const notes = NOTES_BY_TYPE[type].map((k) => DM_NOTES[k]);
+  const fail = (error: string): DmResult => ({ type, transformers: n, rooms: [], totalAreaM2: 0, notes, error });
+  if (!(n >= 1)) return fail('Enter the number of transformers (1 or more).');
+  if (n > t.maxTransformers) {
+    return fail(t.maxTransformers === 1 ? 'Not allowed: more than one transformer for this type.' : t.maxTransformers === 2 ? 'Not allowed: more than two transformers for this type.' : `The form covers up to ${t.maxTransformers} transformers.`);
+  }
+  let rooms: DmRoom[];
+  if (type === 'conventional') {
+    const r = CONVENTIONAL[n - 1];
+    rooms = [
+      room('substation', 'Substation (RMU and transformers)', r.sub, FRONT, 3.7),
+      room('lv', 'LV electrical room', r.lv, 'minimum width, adjacent to the transformer room')
+    ];
+  } else if (type === 'detached-ground' || type === 'detached-basement') {
+    const r = DETACHED[n - 1];
+    rooms = [
+      room('transformer', 'Transformer room', r.tx, type === 'detached-ground' ? 'minimum width' : FRONT, 3.7),
+      room('rmu', 'Ring main unit (RMU) room', r.rmu, 'minimum width, on the plot boundary', 3.05),
+      room('lv', 'LV electrical room', r.lv, 'minimum width, adjacent to the transformer room')
+    ];
+  } else if (type === 'pocket') {
+    rooms = [room('transformer', 'Transformer room', POCKET[n - 1], FRONT)];
+  } else {
+    rooms = [room('substation', 'Substation', OPEN_ROOF[n - 1], FRONT)];
+  }
+  return { type, transformers: n, rooms, totalAreaM2: Math.round(rooms.reduce((a, r) => a + r.areaM2, 0) * 100) / 100, notes };
+}
+
+// ---- From the project ------------------------------------------------------
+
+let seq = 0;
+const newId = () => `ss-${Date.now().toString(36)}-${(seq++).toString(36)}`;
+
+/** The substations with their transformers: from the space plan when it has
+ * transformers (one per RMU), otherwise from the SLD's main boards, grouped by
+ * the substation named on them (Panels → Transformers), else by their RMU; a
+ * main board with neither is its own substation. */
+export function substationsFromProject(project: Project, type: DmSubstationType = 'conventional'): { rooms: DmSubstationRoom[]; source: 'space plan' | 'SLD' | 'none' } {
+  const plan = project.spacePlan;
+  const groups = new Map<string, { kvas: number[]; buildings: Set<string> }>();
+  const add = (key: string, kva: number, building?: string) => {
+    const g = groups.get(key) ?? { kvas: [], buildings: new Set<string>() };
+    g.kvas.push(kva);
+    if (building) g.buildings.add(building);
+    groups.set(key, g);
+  };
+  let source: 'space plan' | 'SLD' | 'none' = 'none';
+  if (plan?.transformers.length) {
+    source = 'space plan';
+    for (const t of plan.transformers) {
+      const buildings = plan.panels.filter((p) => p.transformer === t.id).map((p) => p.building).filter(Boolean);
+      add(t.rmu ?? `Substation ${t.id}`, t.kva, buildings[0]);
+    }
+  } else {
+    const mains = project.boards.filter((b) => !b.upstreamId && b.sourceKva);
+    if (mains.length) source = 'SLD';
+    for (const b of mains) add(b.substation?.trim() || b.rmu?.trim() || `Substation ${b.id}`, b.sourceKva!, b.location);
+  }
+  const rooms = [...groups.entries()].map(([name, g]) => {
+    const max = Math.max(...g.kvas);
+    return {
+      id: newId(), name, transformers: g.kvas.length,
+      type: g.kvas.length > dmType(type).maxTransformers ? 'conventional' : type,
+      kva: max, building: [...g.buildings].join(', ') || undefined
+    } satisfies DmSubstationRoom;
+  });
+  return { rooms, source };
+}
+
+// ---- The page against the project ------------------------------------------
+
+export interface SubstationLink {
+  source: 'space plan' | 'SLD' | 'none';
+  /** What the project gives now, e.g. "2 substations: RMU-1 2 × 1,500 kVA, RMU-2 1 × 1,000 kVA". */
+  now: string;
+  /** The substations on this page do not have the same names, transformer counts and kVA as the project gives. */
+  differs: boolean;
+  /** Differs, and the user has not kept their own against this state. */
+  notice: boolean;
+}
+
+const signature = (rooms: DmSubstationRoom[]) => rooms.map((r) => `${r.name}|${r.transformers}|${r.kva ?? ''}`).sort().join(';');
+
+/** Whether the substations on the page still follow the space plan / SLD (see `substationsFromProject`). An empty page never differs. */
+export function substationLink(project: Project): SubstationLink {
+  const { rooms, source } = substationsFromProject(project);
+  const now = `${rooms.length} substation${rooms.length === 1 ? '' : 's'}: ` + rooms.map((r) => `${r.name} ${r.transformers} × ${r.kva === undefined ? '?' : r.kva.toLocaleString('en-US')} kVA`).join(', ');
+  const differs = source !== 'none' && !!project.substations?.length && signature(project.substations) !== signature(rooms);
+  return { source, now, differs, notice: differs && project.substationsKept !== signature(rooms) };
+}
+
+/** Keep the substations as they are until the plan / SLD changes again. */
+export function keepSubstations(project: Project): Project {
+  return { ...project, substationsKept: signature(substationsFromProject(project).rooms) };
+}

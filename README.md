@@ -1,6 +1,13 @@
 # MV Design Studio
 
-Desktop app for MV electrical design and calculation. The code will move here from [LV Design Studio](https://github.com/Pdhruv15/LV-Design-Studio).
+Desktop app for MV electrical design and calculation. The code is moving here from [LV Design Studio](https://github.com/Pdhruv15/LV-Design-Studio). It is not an app yet: there are no screens to start.
+
+First copy: LV Design Studio commit `bb89bf53`, same file paths. Its history stays there.
+
+```bash
+npm ci
+npm run typecheck && npm run lint && npm test
+```
 
 ## Licence
 

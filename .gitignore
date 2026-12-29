@@ -1,0 +1,32 @@
+node_modules
+dist/
+release/
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+dist-cli/
+dist-electron/
+__pycache__/
+
+# Private inputs and local credentials — never committed (docs/privacy.md).
+# Sanitized fixtures belong in tests/fixtures/ or docs/, which these rules do not touch.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+api-token
+/private/
+/client-samples/
+/raw-samples/
+*.private.*
+*.client.json
+.lvds-agent/
+
+# OpenCADStudio lock files next to opened drawings
+*.ocs.lock
+
+# Local offline model venv and raw outputs
+tools/assistant-model/.venv
