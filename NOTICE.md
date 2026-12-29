@@ -17,7 +17,7 @@ Both licences cover the code, not the name **"MV Design Studio"** or its logo. C
 
 ## Third-party software
 
-MV Design Studio is built with open-source libraries under their own licences (MIT, ISC, Apache-2.0 — for example React, ExcelJS, pdf-lib, docx, JSZip, Lucide icons, Vite, TypeScript). Their licence texts are included with them in `node_modules`.
+MV Design Studio is built with open-source libraries under their own licences (MIT, ISC, Apache-2.0 — for example React, Electron, ExcelJS, pdf-lib, docx, JSZip, Lucide icons, Vite, TypeScript). Their licence texts are included with them in `node_modules`.
 
 ## Standards
 

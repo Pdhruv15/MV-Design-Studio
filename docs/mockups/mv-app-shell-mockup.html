@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV Design Studio: app shell mockup</title>
+<style>
+:root{--bg:#15171A;--panel:#1D2024;--p2:#26292E;--line:#353A41;--field:#6C7580;--tx:#E6E8EB;--mut:#A3ABB5;--acc:#F5B301;--on-acc:#1D2024;--ok:#37d67a;--warn:#f5c04a}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#0c0d0f;color:var(--tx);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h2{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.win{width:1240px;margin:0 auto 26px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:8px}
+.top{background:var(--panel);padding:8px 14px;border-bottom:1px solid var(--line)}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--line);margin-right:6px}
+.brand{font-weight:700;margin-left:8px}.brand b{color:var(--acc)}
+.sp{flex:1}
+.btn{border:1px solid var(--field);background:var(--p2);border-radius:6px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+.tabs{background:var(--panel);padding:0 14px;display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.tabs span{padding:7px 14px;color:var(--mut);border-bottom:2px solid transparent}
+.tabs span.on{color:var(--tx);border-color:var(--acc)}
+.ribbon{background:var(--panel);padding:8px 14px;display:flex;gap:0;border-bottom:1px solid var(--line)}
+.grp{padding:0 12px;border-right:1px solid var(--line);text-align:center}
+.grp:first-child{padding-left:0}
+.grp small{display:block;color:var(--mut);font-size:11px;margin-top:4px}
+.tool{display:inline-block;min-width:70px;padding:2px 4px;font-size:11px;vertical-align:top}
+.tool i{display:block;font-style:normal;font-size:18px;line-height:24px;color:var(--mut)}
+.tool.acc i{color:var(--acc)}
+.body{display:flex;height:390px}
+.side{width:220px;background:var(--panel);border-right:1px solid var(--line);padding:10px;font-size:12px}
+.side div{padding:3px 6px;border-radius:6px;white-space:nowrap}
+.side .l1{padding-left:18px}.side .l2{padding-left:32px;color:var(--mut)}
+.side .sel{background:var(--p2);box-shadow:inset 2px 0 var(--acc)}
+.cap{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+main{flex:1;padding:14px 18px;overflow:hidden;position:relative}
+h1{font-size:18px;margin:0}
+.intro{color:var(--mut);margin:2px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-right:12px}
+.seg span{padding:5px 12px;font-size:12px;color:var(--mut)}
+.seg .on{background:var(--p2);color:var(--tx)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-size:12px;margin-right:4px;color:var(--mut)}
+.chip.on{border-color:var(--acc);color:var(--tx)}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:12px}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+th{color:var(--mut);font-weight:600;background:var(--panel)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.status{background:var(--panel);border-top:1px solid var(--line);padding:5px 14px;font-size:11px;color:var(--mut);display:flex;gap:18px}
+.status .ok{color:var(--ok)}.status .warn{color:var(--warn)}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.dlg{position:absolute;left:130px;top:28px;width:720px;background:var(--panel);border:1px solid var(--field);border-radius:12px;padding:16px}
+.dlg h3{margin:0 0 4px;font-size:15px}
+.dlg .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.chg{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+
+<h2 style="width:1240px;margin:0 auto 8px">A. Main window</h2>
+<div class="win">
+  <div class="row top"><span class="dots"><i></i><i></i><i></i></span><span class="brand"><b>MV</b> Design Studio</span><span style="color:var(--mut)">Open ring sample</span><span class="sp"></span><span class="btn">Undo</span><span class="btn">Redo</span><span class="btn">Theme</span></div>
+  <div class="tabs"><span>Project</span><span class="on">MV side</span><span>Diagram</span><span>Documents</span><span>Standards</span></div>
+  <div class="ribbon">
+    <div class="grp"><span class="tool"><i>▦</i>MV side</span><span class="tool"><i>⚡</i>Transformer<br>sizing</span><span class="tool"><i>▣</i>Substation<br>area</span><small>MV side</small></div>
+    <div class="grp"><span class="tool"><i>＋</i>Add<br>substation ▾</span><span class="tool"><i>⇩</i>Fill down</span><span class="tool"><i>✎</i>Edit</span><span class="tool"><i>✕</i>Delete</span><small>Rows</small></div>
+    <div class="grp"><span class="tool"><i>⧉</i>Copy</span><span class="tool"><i>⎘</i>Paste</span><small>Copy and undo</small></div>
+    <div class="grp"><span class="tool acc"><i>⤓</i>Import<br>LV demand</span><span class="tool acc"><i>⤒</i>Export<br>MV supply</span><small>LV link</small></div>
+  </div>
+  <div class="body">
+    <div class="side">
+      <div class="cap">Network</div>
+      <div>▾ Primary substation · 11 kV</div>
+      <div class="l1">▾ Loop 1</div>
+      <div class="l2 sel">SS-01</div><div class="l2">SS-02</div><div class="l2">SS-03</div><div class="l2">SS-04</div>
+      <div class="l2" style="color:var(--warn)">– normally open –</div>
+      <div class="l2">SS-05</div><div class="l2">SS-06</div>
+      <div class="l1">▸ Loop 2</div>
+    </div>
+    <main>
+      <h1>MV side</h1>
+      <div class="intro">Substations, the MV supply, generators, transformers and RMUs.</div>
+      <span class="seg"><span class="on">Substations (16)</span><span>Transformers (20)</span><span>RMUs (16)</span><span>Grid &amp; generators</span></span>
+      <span class="chip on">All</span><span class="chip">Loop 1</span><span class="chip">Loop 2</span>
+      <table>
+        <tr><th>Substation</th><th>RMU</th><th>Transformer</th><th class="n">Rating (kVA)</th><th class="n">uk (%)</th><th class="n">Demand (kVA)</th><th class="n">Loading (%)</th><th>Demand from</th></tr>
+        <tr><td>SS-01</td><td>RMU-01</td><td>TX-1</td><td class="n">1000</td><td class="n">6.0</td><td class="n">655</td><td class="n">66</td><td>LV, 29 Dec</td></tr>
+        <tr><td>SS-02</td><td>RMU-02</td><td>TX-2</td><td class="n">1000</td><td class="n">6.0</td><td class="n">590</td><td class="n">59</td><td>LV, 29 Dec</td></tr>
+        <tr><td>SS-03</td><td>RMU-03</td><td>TX-3</td><td class="n">1000</td><td class="n">6.0</td><td class="n">655</td><td class="n">66</td><td>LV, 29 Dec</td></tr>
+        <tr><td>SS-04</td><td>RMU-04</td><td>TX-4</td><td class="n">1500</td><td class="n">6.0</td><td class="n">1180</td><td class="n">79</td><td>LV, 29 Dec</td></tr>
+        <tr><td>SS-05</td><td>RMU-05</td><td>TX-5</td><td class="n">1000</td><td class="n">6.0</td><td class="n">500</td><td class="n">50</td><td>Typed here</td></tr>
+        <tr><td>SS-06</td><td>RMU-06</td><td>TX-6</td><td class="n">1000</td><td class="n">6.0</td><td class="n">590</td><td class="n">59</td><td>LV, 29 Dec</td></tr>
+      </table>
+    </main>
+  </div>
+  <div class="status"><span class="ok">● Saved</span><span>Loop 1: 318 A, 79 % of cable</span><span class="sp"></span><span>LV demand imported 29 Dec</span><span class="warn">MV supply changed since last export</span></div>
+</div>
+
+<h2 style="width:1240px;margin:0 auto 8px">B. Import LV demand: review before anything changes</h2>
+<div class="win">
+  <div class="body" style="height:330px">
+    <div class="side"></div>
+    <main>
+      <div class="shade"></div>
+      <div class="dlg">
+        <h3>Import LV demand</h3>
+        <div style="color:var(--mut)">lv-demand.json · from LV Design Studio, project “Open ring sample”. 20 transformers, 2 changes.</div>
+        <table>
+          <tr><th>Accept</th><th>Transformer</th><th>Substation</th><th class="n">Rating now → new (kVA)</th><th class="n">Demand now → new (kVA)</th></tr>
+          <tr><td>☑</td><td>TX-4</td><td>SS-04</td><td class="n">1000 → <span class="chg">1500</span></td><td class="n">655 → <span class="chg">1180</span></td></tr>
+          <tr><td>☑</td><td>TX-6</td><td>SS-06</td><td class="n">1000</td><td class="n">655 → <span class="chg">590</span></td></tr>
+        </table>
+        <div style="margin-top:8px;color:var(--mut)">18 transformers unchanged. None new, none missing.</div>
+        <div class="foot"><span class="btn">Cancel</span><span class="btn pri">Accept 2 changes</span></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
