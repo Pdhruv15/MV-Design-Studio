@@ -14,7 +14,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && electron ."
   },
   "dependencies": {
     "dompurify": "3.5.1",
@@ -29,6 +31,8 @@
     "@types/node": "^24.19.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^44.13.3",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^17.13.0",
@@ -37,5 +41,6 @@
     "typescript-eslint": "^8.71.1",
     "vite": "^8.3.1",
     "vitest": "^5.0.2"
-  }
+  },
+  "main": "electron/main.cjs"
 }
