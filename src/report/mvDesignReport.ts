@@ -133,7 +133,7 @@ export function mvDesignReportHtml(project: Project, today: Date = new Date()): 
   // The same check with the same figures at several RMUs is one row naming them all.
   const same = new Map<string, { rmus: string[]; cells: string[] }>();
   for (const k of grading) {
-    const device = k.device.replaceAll(`${k.chain.rmu.name} `, '');
+    const device = k.device.split(`${k.chain.rmu.name} `).join('');
     const cells = [device, k.label, k.at, k.value, k.limit, verdict(k.status !== 'bad' && k.status !== 'warn')];
     const row = same.get(cells.join('|')) ?? { rmus: [], cells };
     if (!row.rmus.includes(k.chain.rmu.name)) row.rmus.push(k.chain.rmu.name);
@@ -183,7 +183,7 @@ export function mvDesignReportHtml(project: Project, today: Date = new Date()): 
     const chart = mvGradingChart(project, chain);
     if (!chart.curves.length) continue;
     const svg = gradingChartSvg(chart);
-    const key = svg.replaceAll(chain.rmu.name, '').replaceAll(chain.board.id, '');
+    const key = svg.split(chain.rmu.name).join('').split(chain.board.id).join('');
     const found = charts.get(key) ?? { svg, title: chart.title, rmus: [] };
     if (!found.rmus.includes(chain.rmu.name)) found.rmus.push(chain.rmu.name);
     charts.set(key, found);
