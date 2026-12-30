@@ -1,6 +1,6 @@
 # MV Design Studio
 
-Desktop app for MV electrical design and calculation. The code is moving here from [LV Design Studio](https://github.com/Pdhruv15/LV-Design-Studio). The first app shell has the MV side screens, project open and save, and the file link with LV Design Studio. The diagram and reports are not in yet.
+Desktop app for MV electrical design and calculation. The code is moving here from [LV Design Studio](https://github.com/Pdhruv15/LV-Design-Studio). The first app shell has the MV side screens, project open and save, and the file link with LV Design Studio. **Documents → Design report** saves the MV network design report as a black-and-white A4 PDF. The diagram screen is not in yet.
 
 ![Mockup of the MV Design Studio window and the LV demand review](docs/mockups/mv-app-shell.png)
 

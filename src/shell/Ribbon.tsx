@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ArrowDownToLine, ArrowUpFromLine, ClipboardPaste, Copy, FilePlus2, FileText, FolderOpen, Gauge, Pencil, Plus, Redo2, Save, SaveAll, Sun, Trash2, Undo2, ArrowDown } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, ClipboardPaste, Copy, FilePlus2, FileText, FolderOpen, Gauge, Pencil, Plus, Redo2, Save, SaveAll, Sun, Trash2, Undo2, ArrowDown, FileDown, ClipboardList } from 'lucide-react';
 import type { MvSideRibbon } from '../components/mvRibbon';
 
-export type ShellTab = 'project' | 'mv';
+export type ShellTab = 'project' | 'mv' | 'documents';
 export interface ShellActions {
   newProject(): void; open(): void; save(): void; saveAs(): void; sample(): void;
   undo?: () => void; redo?: () => void; theme(): void;
+  report(): void; reportDetails(): void;
   importDemand(): void; editDemand(): void; exportSupply(): void;
 }
 
@@ -35,7 +36,7 @@ export function Ribbon({ tab, onTab, a, mv }: { tab: ShellTab; onTab: (t: ShellT
   return (
     <div className="ribbon">
       <div className="ribbon-tabs" role="tablist" aria-label="Ribbon">
-        {([['project', 'Project'], ['mv', 'MV side']] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => onTab(id)}>{label}</button>)}
+        {([['project', 'Project'], ['mv', 'MV side'], ['documents', 'Documents']] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => onTab(id)}>{label}</button>)}
       </div>
       <div className="ribbon-tools">
         {tab === 'project' ? <Group caption="Project" tools={[
@@ -45,6 +46,9 @@ export function Ribbon({ tab, onTab, a, mv }: { tab: ShellTab; onTab: (t: ShellT
           { label: 'Save as', icon: SaveAll, title: 'Save as', onClick: a.saveAs },
           { label: 'Sample', icon: FileText, title: 'Open the open ring sample', onClick: a.sample },
           { label: 'Theme', icon: Sun, title: 'Dark or light', onClick: a.theme }
+        ]} /> : tab === 'documents' ? <Group caption="Design report" tools={[
+          { label: 'Design report', icon: FileDown, title: 'Save the MV network design report as a PDF', onClick: a.report },
+          { label: 'Report details', icon: ClipboardList, title: 'Client, document number, names and revision printed on the report', onClick: a.reportDetails }
         ]} /> : <>
           <Group caption="Rows" tools={[
             { label: mv?.add.label ?? 'Add', icon: Plus, title: mv?.add.title ?? 'Add', onClick: mv && (() => (mv.add.menu ? setAdding((v) => !v) : mv.onAdd())) },
