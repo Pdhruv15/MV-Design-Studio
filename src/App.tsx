@@ -5,6 +5,8 @@ import type { MvSideRibbon } from './components/mvRibbon';
 import { buildMvSupply, lvDemandPackage, type LvDemandPackage } from './exchange/mvBridge';
 import { useHistory } from './model/history';
 import { mvSamples } from './model/mvSamples';
+import { mvDesignReportHtml } from './report/mvDesignReport';
+import { ReportDetailsDialog } from './shell/ReportDetailsDialog';
 import { DemandDialog, ImportDemandDialog } from './shell/DemandDialogs';
 import { readProject, writeProject } from './shell/projectFile';
 import { Ribbon, type ShellTab } from './shell/Ribbon';
@@ -22,7 +24,7 @@ export default function App() {
   const [mv, setMv] = useState<MvSideRibbon>();
   const [rmu, setRmu] = useState<string>();
   const [focus, setFocus] = useState<{ id: string; n: number }>();
-  const [dialog, setDialog] = useState<'demand' | LvDemandPackage>();
+  const [dialog, setDialog] = useState<'demand' | 'report' | LvDemandPackage>();
   const [light, setLight] = useState(false);
   const dirty = project !== saved;
   const files = window.mvds;
@@ -84,6 +86,11 @@ export default function App() {
     if (target) setStatus(pkg.notCovered.length ? `Exported MV supply. Not carried: ${pkg.notCovered.join(' ')}` : 'Exported MV supply');
   });
 
+  const report = () => needFiles ? needFiles() : void attempt('Report', async () => {
+    const target = await files!.pdf({ html: mvDesignReportHtml(project), suggested: `${project.name} - MV design report.pdf` });
+    if (target) setStatus('Report saved');
+  });
+
   return (
     <div className="app-root">
       <div className="top">
@@ -98,6 +105,7 @@ export default function App() {
         sample: () => { if (leave()) start(mvSamples()[1].project, undefined, 'Opened the open ring sample'); },
         undo: history.canUndo ? history.undo : undefined, redo: history.canRedo ? history.redo : undefined,
         theme: () => setLight((v) => !v),
+        report, reportDetails: () => setDialog('report'),
         importDemand, editDemand: () => setDialog('demand'), exportSupply
       }} />
       <div className="app">
@@ -107,7 +115,8 @@ export default function App() {
         </main>
       </div>
       {dialog === 'demand' && <DemandDialog project={project} onClose={() => setDialog(undefined)} onApply={(p, m) => { change(p, m); setDialog(undefined); }} />}
-      {dialog && dialog !== 'demand' && <ImportDemandDialog project={project} pkg={dialog} onClose={() => setDialog(undefined)} onAccept={(p, m) => { change(p, m); setDialog(undefined); }} />}
+      {dialog === 'report' && <ReportDetailsDialog project={project} onClose={() => setDialog(undefined)} onApply={(p) => { change(p, 'Report details saved in the project'); setDialog(undefined); }} />}
+      {typeof dialog === 'object' && <ImportDemandDialog project={project} pkg={dialog} onClose={() => setDialog(undefined)} onAccept={(p, m) => { change(p, m); setDialog(undefined); }} />}
     </div>
   );
 }

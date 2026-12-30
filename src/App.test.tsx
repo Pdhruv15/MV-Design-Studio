@@ -28,5 +28,11 @@ describe('app shell', () => {
     click('Cancel');
     click('Export MV supply');
     expect(host.textContent).toContain('only in the desktop app');
+    click('Documents');
+    click('Report details');
+    expect(document.body.textContent).toContain('Voltage drop limit');
+    click('Cancel');
+    click('Design report');
+    expect(host.textContent).toContain('only in the desktop app');
   });
 });

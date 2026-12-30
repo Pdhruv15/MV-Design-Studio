@@ -43,6 +43,26 @@ ipcMain.handle('file:save', async (event, { kind, file, suggested, text }) => {
   return target;
 });
 
+// The report is printed in a hidden window with scripts off, from a temporary file that is removed afterwards.
+ipcMain.handle('report:pdf', async (event, { html, suggested }) => {
+  fromPage(event);
+  if (typeof html !== 'string' || html.length > MAX_BYTES) throw new Error('Nothing to print, or too large.');
+  const r = await dialog.showSaveDialog(win, { defaultPath: String(suggested ?? '').replace(/[\\/:*?"<>|]/g, '-'), filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+  if (r.canceled || !r.filePath) return null;
+  const folder = await fs.mkdtemp(path.join(app.getPath('temp'), 'mvds-'));
+  const page = new BrowserWindow({ show: false, webPreferences: { javascript: false, sandbox: true, contextIsolation: true, nodeIntegration: false } });
+  try {
+    const source = path.join(folder, 'report.html');
+    await fs.writeFile(source, html, 'utf8');
+    await page.loadFile(source);
+    await fs.writeFile(r.filePath, await page.webContents.printToPDF({ preferCSSPageSize: true, printBackground: true }));
+  } finally {
+    page.destroy();
+    await fs.rm(folder, { recursive: true, force: true });
+  }
+  return r.filePath;
+});
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 1000, minHeight: 640, backgroundColor: '#15171A', title: 'MV Design Studio',
